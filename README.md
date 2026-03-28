@@ -31,7 +31,7 @@ Follow these steps to run the project locally:
 
 How to Run the Project
 1. Clone the Repository
-git clone https://github.com/your-username/digi-library.git
+git clone https://github.com/joyalkshajan-leo/digi-library.git
 cd digi-library
 2. Create Virtual Environment
 python -m venv venv
