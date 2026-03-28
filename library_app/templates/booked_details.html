@@ -1,0 +1,300 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+
+    <head>
+        <!-- meta data -->
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+        <!--font-family-->
+        <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+        
+        <!-- title of site -->
+        <title>NimitDigiLibrary</title>
+
+        <!-- For favicon png -->
+        <link rel="shortcut icon" type="image/icon" href="{% static 'assets/logo/favicon.png' %}"/>
+       
+        <!--font-awesome.min.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/font-awesome.min.css' %}">
+
+        <!--linear icon css-->
+        <link rel="stylesheet" href="{% static 'assets/css/linearicons.css' %}">
+
+        <!--animate.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+
+        <!--flaticon.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/flaticon.css' %}">
+
+        <!--slick.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/slick.css' %}">
+        <link rel="stylesheet" href="{% static 'assets/css/slick-theme.css' %}">
+        
+        <!--bootstrap.min.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+        
+        <!-- bootsnav -->
+        <link rel="stylesheet" href="{% static 'assets/css/bootsnav.css' %}" >  
+        
+        <!--style.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+        
+        <!--responsive.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+        
+        <!-- Custom styles for search and table -->
+        <style>
+            .search-bar {
+                margin-bottom: 20px;
+                padding: 10px;
+                display: flex;
+                justify-content: space-between;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .search-bar input {
+                border: 1px solid #ff7f00; /* Orange color */
+                padding: 8px;
+                font-size: 16px;
+            }
+            .search-bar button {
+                background-color: #0056b3; /* Blue color */
+                color: white;
+                border: none;
+                padding: 8px 15px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+            .search-bar button:hover {
+                background-color: #003b8f; /* Darker blue on hover */
+            }
+            .table th, .table td {
+                text-align: center;
+            }
+            .overdue {
+                background-color: #ffcccb; /* Light red for overdue */
+            }
+            .due-soon {
+                background-color: #ffdb58; /* Yellow for soon-to-be-due */
+            }
+            .new-booking {
+                font-weight: bold;
+                color: #28a745; /* Green for new bookings */
+            }
+        </style>
+
+    </head>
+    <!-- Back Button at Top Right -->
+<div class="back-button-container">
+    <a href="javascript:history.back()" class="btn btn-secondary" style="font-size: 16px; padding: 12px 25px;">Back</a>
+</div>
+    <body>
+		<!-- top-area Start -->
+		<section class="top-area">
+			<div class="header-area">
+				<!-- Start Navigation -->
+			    <nav class="navbar navbar-default bootsnav  navbar-sticky navbar-scrollspy"  data-minus-value-desktop="70" data-minus-value-mobile="55" data-speed="1000">
+
+			        <div class="container">
+
+			            <!-- Start Header Navigation -->
+			            <div class="navbar-header">
+			                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+			                    <i class="fa fa-bars"></i>
+			                </button>
+			                <a class="navbar-brand" href="/library_home/">Nimit<span>Digi</span>Library</a>
+
+			            </div><!--/.navbar-header-->
+			            <!-- End Header Navigation -->
+
+			            <!-- Collect the nav links, forms, and other content for toggling -->
+			            <div class="collapse navbar-collapse menu-ui-design" id="navbar-menu">
+			                <ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
+			                    <li ><a href="/library_home/">home</a></li>
+			                    <li ><a href="/manage_books/">Manage Books</a></li>
+								<li class="active" ><a href="/booked_details/">Purchaised Details</a></li>
+
+			                    <li ><a href="/library_feedback/">Feedback</a></li>
+			                    <li ><a href="/lib_contact/">contact</a></li>
+         <!-- Logout Icon Link with Confirmation on Click -->
+		 <li>
+			<a href="/library_logout/" class="logout-icon-link" data-toggle="tooltip" data-placement="bottom" title="Logout" onclick="return confirmLogout();">
+				<i class="fa fa-sign-out" style="font-size: 18px; margin-top: 0px;"></i>
+			</a>
+		</li>
+			                </ul><!--/.nav -->
+			            </div><!-- /.navbar-collapse -->
+			        </div><!--/.container-->
+			    </nav><!--/nav-->
+			    <!-- End Navigation -->
+			</div><!--/.header-area-->
+		    <div class="clearfix"></div>
+
+		</section><!-- /.top-area-->
+		<!-- top-area End -->
+ <!-- Hero Section with background image -->
+ <section class="hero-section" style="background-image: url('{% static "assets/images/welcome-hero/lib1.jpg" %}'); height: 200px; background-size: cover; background-position: center;">
+    <div class="hero-text" style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;">
+        <h1 style="color: aliceblue; font-size: 40px; margin-bottom: 20px;">Booking Details</h1>
+       
+    </div>
+</section>
+
+    <div class="container mt-5">
+
+        <!-- Display total count of bookings -->
+        <div class="alert alert-info">
+            <strong>Total Bookings: </strong>{{ issued_books.count }}
+        </div>
+
+        <!-- Search Form -->
+        <div class="search-bar">
+            <form method="get" action="{% url 'booked_details' %}">
+                <input type="text" class="form-control" placeholder="Search by Name or Slip ID" name="search_query" value="{{ request.GET.search_query }}">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+        </div>
+
+        <!-- Table to display issued books -->
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>  <!-- Added counter column -->
+                    <th>Slip ID</th>
+                    <th>Issued By</th>
+                    <th>Books</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for issued_book in issued_books %}
+                    <tr {% if issued_book.due_date <= today %} class="overdue" 
+                         {% elif issued_book.due_date <= soon_due_date %} class="due-soon" {% endif %}>
+                        <td>{{ forloop.counter }}</td>  <!-- Counter for each row -->
+                        <td>{{ issued_book.slip_id }}</td>
+                        <td>
+                            {% if issued_book.student %}
+                                {{ issued_book.student.full_name }}
+                            {% elif issued_book.teacher %}
+                                {{ issued_book.teacher.name }}
+                            {% else %}
+                                Unknown User
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% for book in issued_book.books.all %}
+                                {{ book.book_name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td>{{ issued_book.issue_date }}</td>
+                        <td>{{ issued_book.due_date }}</td>
+                        <td>
+                            {% if issued_book.is_returned %}
+                                Returned
+                            {% else %}
+                                {% if issued_book.is_overdue %}
+                                    Overdue
+                                {% else %}
+                                    Pending
+                                {% endif %}
+                            {% endif %}
+                        </td>
+                        
+                        <td>
+                            {% if not issued_book.is_returned %}
+                                <form method="post" action="{% url 'mark_returned' issued_book.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-success">Mark as Returned</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center">No books found for the search query: "{{ request.GET.search_query }}"</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+    </div>
+    <style>
+        .search-bar {
+            margin-bottom: 20px;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .search-bar input {
+            border: 1px solid #ff7f00; /* Orange color */
+            padding: 8px;
+            font-size: 16px;
+            width: 400px; /* Fill the container */
+            border-radius: 5px;
+            padding-right: 40px; /* Space for the button */
+            
+        }
+
+        .search-bar button {
+            background-color: #0056b3; /* Blue color */
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .search-bar button:hover {
+            background-color: #003b8f; /* Darker blue on hover */
+        }
+
+        .table th, .table td {
+            text-align: center;
+        }
+
+        .overdue {
+            background-color: #ffcccb; /* Light red for overdue */
+        }
+
+        .due-soon {
+            background-color: #ffdb58; /* Yellow for soon-to-be-due */
+        }
+
+        .new-booking {
+            font-weight: bold;
+            color: #28a745; /* Green for new bookings */
+        }
+    </style>
+    <script>
+        // Current date in Django template format
+        const today = new Date("{{ today|date:'Y-m-d' }}");
+    </script>
+
+    <!-- Include all js compiled plugins (below), or include individual files as needed -->
+    <script src="{% static 'assets/js/jquery.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'assets/js/bootsnav.js' %}"></script>
+    <script src="{% static 'assets/js/feather.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.counterup.min.js' %}"></script>
+    <script src="{% static 'assets/js/slick.min.js' %}"></script>
+    <script src="{% static 'assets/js/custom.js' %}"></script>
+    
+    </body>
+</html>

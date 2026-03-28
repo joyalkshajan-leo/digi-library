@@ -1,0 +1,314 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NimitDigiLibrary Admin Dashboard - Naipunya College</title>
+
+    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'admin_dashboard.css' %}">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>Nimit<span style="color: #f4f4f9;">Digi</span>Library</h1>
+            <h3>Naipunya College</h3>
+        </div>
+        <nav>
+            <ul>
+                <li class="{% if request.path == '/admin_home/' %}active{% endif %}">
+                    <a href="/admin_home/">Dashboard</a>
+                </li>
+                <li class="{% if request.path == '/admanage/' %}active{% endif %}">
+                    <a href="/admanage/">Manage</a>
+                </li>
+                <li class="{% if request.path == '/admanage_books/' %}active{% endif %}">
+                    <a href="/admanage_books/">Manage Books</a>
+                </li>
+                <li class="{% if request.path == '/booklist_for_admin/' %}active{% endif %}">
+                    <a href="/booklist_for_admin/">books list</a>
+                </li>
+                <li class="{% if request.path == '/feedbacks_lists/' %}active{% endif %}">
+                    <a href="/feedbacks_lists/">Feedbacks</a>
+                </li>
+                <li class="{% if request.path == '/admin_contact_view/' %}active{% endif %}">
+                    <a href="/admin_contact_view/">Contacts</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    {% block content %}
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="welcome-message">
+                <h2>Welcome, Admin!</h2>
+            </div>
+            <div class="user-actions">
+                <a href="/adlogout/">
+                    <button class="logout-btn" id="logout-btn">Logout</button>
+                </a>
+                <button class="sidebar-toggle-btn" id="sidebar-toggle-btn">☰</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard-stats">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p>{{ total_students }}</p>
+            </div>
+            <div class="card">
+                <h3>Total Books</h3>
+                <p>{{ total_books }}</p>
+            </div>
+            <div class="card">
+                <h3>Total Courses</h3>
+                <p>{{ total_courses }}</p>
+            </div>
+            <div class="card">
+                <h3>Active Members</h3>
+                <p>{{ active_members }}</p>
+            </div>
+        </div>
+        
+    </div>
+
+    {% endblock %}
+    
+    <!-- JS -->
+    <script>
+        // Sidebar toggle for mobile view
+        const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+        const sidebar = document.getElementById('sidebar');
+
+        sidebarToggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('show');
+        });
+
+        // Logout button confirmation
+        const logoutBtn = document.getElementById('logout-btn');
+        logoutBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/logout'; // Replace with actual logout URL
+            }
+        });
+    </script>
+
+    <style>
+        /* Reset default browser styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Basic font styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            min-height: 100vh;
+            background-color: #f4f4f9;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 250px;
+            background-color: #2b7786;
+            color: white;
+            height: 100vh;
+            padding-top: 30px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding-bottom: 30px;
+        }
+
+        .sidebar-header h1 {
+            font-size: 24px;
+            color: #f6852a;
+        }
+
+        .sidebar-header h3 {
+            font-size: 14px;
+            color: #fff;
+            font-weight: normal;
+        }
+
+        nav ul {
+            list-style-type: none;
+        }
+
+        nav ul li {
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            display: block;
+            padding: 12px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: #0db1c1;
+        }
+
+        /* Active link styling */
+        nav ul li.active a {
+            background-color: #f6852a;
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            width: 100%;
+            background-color: #f4f4f9;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f6852a;
+            padding: 10px;
+            color: white;
+        }
+
+        .top-bar h2 {
+            font-size: 24px;
+        }
+
+        .user-actions .logout-btn {
+            background-color: #0db1c1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .user-actions .logout-btn:hover {
+            background-color: #2b7786;
+        }
+
+        .sidebar-toggle-btn {
+            display: none;
+            background-color: #2b7786;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        /* Dashboard Stats Styling */
+        .dashboard-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 22%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            color: #2b7786;
+            font-size: 20px;
+        }
+
+        .card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f6852a;
+        }
+
+        /* Recent Activity Styling */
+        .recent-activity {
+            background-color: white;
+            margin-top: 40px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .recent-activity h3 {
+            color: #2b7786;
+            font-size: 20px;
+        }
+
+        .recent-activity ul {
+            list-style-type: none;
+        }
+
+        .recent-activity ul li {
+            font-size: 16px;
+            color: #555;
+            padding: 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-left: 200px;
+            }
+
+            .dashboard-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .card {
+                width: 100%;
+            }
+
+            .sidebar-toggle-btn {
+                display: inline-block;
+                margin-left: 10px;
+            }
+
+            .sidebar {
+                position: absolute;
+                left: -250px;
+            }
+
+            .sidebar.show {
+                left: 0;
+            }
+        }
+    </style>
+</body>
+
+</html>

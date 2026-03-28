@@ -1,0 +1,73 @@
+{% extends 'admin.html' %}
+
+{% block content %}
+<!-- Back Button at Top Right -->
+<div class="back-button-container">
+    <a href="/admin_home/" class="btn btn-secondary" style="font-size: 16px; padding: 12px 25px;">Back</a>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+<div class="container mt-5" style="margin-left: 300px;">
+    <h2>Feedback List</h2>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Name</th>
+                <th>Feedback</th>
+                <th>Rating</th>
+                <th>Submitted At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in feedback_data %}
+                <tr>
+                    <td>{{ entry.content_type|capfirst }}</td>
+                    <td>            
+                        {% if entry.content_type == 'student' %}
+                            {{ entry.content.full_name }}
+                        {% elif entry.content_type == 'teacher' %}
+                            {{ entry.content.name }}
+                        {% elif entry.content_type == 'library' %}
+                            {{ entry.content.name }}
+                        {% endif %}
+
+                    </td>
+                    <td>{{ entry.feedback.feedback_text }}</td>
+                    <td>{{ entry.feedback.rating }} stars</td>
+                    <td>{{ entry.feedback.created_at }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">No feedback available.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<style>
+      /* Back Button Styling */
+      .back-button-container {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .back-button-container .btn {
+            background-color: #0db1c1;
+            color: white;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-button-container .btn:hover {
+            background-color: #2b7786;
+        }
+
+</style>
+{% endblock %}

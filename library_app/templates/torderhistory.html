@@ -1,0 +1,226 @@
+{% extends 'tcart.html' %}
+{% block content %}
+{% load static %}
+
+ <!-- Hero Section with background image -->
+ <section class="hero-section" style="background-image: url('{% static "assets/images/welcome-hero/lib1.jpg" %}'); height: 200px; background-size: cover; background-position: center;">
+    <div class="hero-text" style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;">
+        <h1 style="color: aliceblue; font-size: 40px; margin-bottom: 20px;">My Booking History</h1>
+        
+    </div>
+</section>
+<!-- Order History Section -->
+<section class="order-history-section">
+    <div class="container mt-5">
+
+ 
+        <!-- List of Issued Books -->
+        {% if issued_books %}
+            <div class="row">
+                {% for issued_book in issued_books %}
+                    <div class="col-12 mb-4">
+                        <div class="order-history-card">
+                            <!-- Date in top-right corner -->
+                            <div class="order-date">
+                                <span>{{ issued_book.issue_date }}</span>
+                            </div>
+
+                            <!-- Card Content -->
+                            <div class="order-history-content">
+                                <h5>Booking by: {{ issued_book.teacher.full_name }}</h5> <!-- Changed from student to teacher -->
+
+                                <div class="books-list">
+                                    <strong>Books:</strong>
+                                    <ul style="margin-left: 50px;">
+                                        {% for book in issued_book.books.all %}
+                                            <li style="color: #276d1c;">{{ book.book_name }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+
+                                <div class="order-details">
+                                    <p style="color: red;"><strong style="color: #333;">Due Date:</strong> {{ issued_book.due_date }}</p>
+                                    <p><strong>Status:</strong> {% if issued_book.is_returned %}Returned{% else %}Not Returned{% endif %}</p>
+                                </div>
+
+                                <!-- Show Booking Slip Button -->
+                                {% if issued_book.is_returned %}
+                                    <!-- If returned, disable the button -->
+                                    <button type="button" class="btn btn-secondary" disabled>
+                                        Show Booking Slip (Returned)
+                                    </button>
+                                {% else %}
+                                    <!-- If not returned, show the normal button -->
+                                    <button type="button" class="btn btn-primary show-booking-slip" data-toggle="modal" data-target="#bookingSlipModal{{ issued_book.id }}">
+                                        Show Booking Slip
+                                    </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+      <!-- Modal for Booking Slip -->
+<div class="modal fade" id="bookingSlipModal{{ issued_book.id }}" tabindex="-1" role="dialog" aria-labelledby="bookingSlipModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="bookingSlipModalLabel">Booking Slip for {{ issued_book.teacher.full_name }}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Center the UUID as an OTP-like code -->
+                <div class="uuid-container">
+                    <span class="uuid-code">{{ issued_book.slip_id }}</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    /* Custom Style for the Booking Slip UUID */
+.uuid-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.uuid-code {
+    font-size: 3rem; /* Large font size to mimic OTP */
+    font-weight: bold;
+    letter-spacing: 3px; /* Increase letter spacing for better visibility */
+    padding: 20px 40px; /* Padding for a box-like appearance */
+    background-color: #f0f0f0;
+    border: 2px solid #0fc84383; /* Blue border */
+    border-radius: 10px;
+    color: #0c5721; /* Text color matching the border */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    display: inline-block;
+    word-wrap: break-word; /* Prevent long UUIDs from overflowing */
+}
+
+.uuid-code:hover {
+    background-color: #e6f0ff; /* Light blue background on hover */
+    cursor: pointer;
+}
+
+</style>
+
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="margin-left: 520px;margin-top: 100px;">No orders found.</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Custom Styles -->
+<style>
+    /* Button for Show Booking Slip */
+    .show-booking-slip {
+        margin-top: 15px;
+        display: block;
+        width: 100%;
+        background-color: #447c12;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .show-booking-slip:hover {
+        background-color: #80b300;
+    }
+
+    /* Card style for each issued book */
+    .order-history-card {
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        padding: 20px;
+        position: relative;
+        width: 100%;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        margin: 20px 0;
+    }
+
+    /* Hover effect on card */
+    .order-history-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Date positioned in the top-right corner */
+    .order-date {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background-color: #f8f9fa;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 14px;
+        color: #007bff;
+    }
+
+    /* Content of the order history */
+    .order-history-content {
+        margin-top: 20px;
+    }
+
+    .order-history-content h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+
+    .books-list {
+        margin-top: 10px;
+    }
+
+    .books-list ul {
+        list-style-type: none;
+        padding: 0;
+    }
+
+    .books-list li {
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    .order-details {
+        margin-top: 15px;
+    }
+
+    .order-details p {
+        margin: 5px 0;
+    }
+
+    /* Responsive Layout: Stack cards on smaller screens */
+    @media (max-width: 768px) {
+        .order-history-card {
+            padding: 15px;
+        }
+
+        .order-history-content h5 {
+            font-size: 1rem;
+        }
+
+        .order-details p {
+            font-size: 14px;
+        }
+    }
+
+    /* Styling for No Orders message */
+    .no-orders-message {
+        text-align: center;
+        font-size: 1.25rem;
+        color: #777;
+    }
+</style>
+
+{% endblock %}

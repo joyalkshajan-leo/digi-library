@@ -1,0 +1,354 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+
+    <head>
+        <!-- meta data -->
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+        <!--font-family-->
+		<link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+        
+        <!-- title of site -->
+        <title>NimitDigiLibrary</title>
+
+        <!-- For favicon png -->
+		<link rel="shortcut icon" type="image/icon" href="{% static 'assets/logo/favicon.png' %}"/>
+       
+        <!--font-awesome.min.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/font-awesome.min.css' %}">
+
+        <!--linear icon css-->
+		<link rel="stylesheet" href="{% static 'assets/css/linearicons.css' %}">
+
+		<!--animate.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+
+		<!--flaticon.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/flaticon.css' %}">
+
+		<!--slick.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/slick.css' %}">
+		<link rel="stylesheet" href="{% static 'assets/css/slick-theme.css' %}">
+		
+        <!--bootstrap.min.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+		
+		<!-- bootsnav -->
+		<link rel="stylesheet" href="{% static 'assets/css/bootsnav.css' %}" >	
+        
+        <!--style.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+        
+        <!--responsive.css-->
+        <link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+    
+    <style>
+        .profile-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .profile-header img {
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .profile-header h3 {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .profile-header p {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .profile-image-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .profile-image-container:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay span {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .form-label {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-control:focus {
+            border-color: #f6852a;
+            box-shadow: none;
+        }
+
+        .btn-save {
+            background-color: #f6852a;
+            border: none;
+            color: white;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save:hover {
+            background-color: #0db1c1;
+        }
+
+        .profile-form {
+            margin-top: 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .col-md-6 {
+            margin-bottom: 15px;
+        }
+
+        .row {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Back Button at Top Right -->
+<div class="back-button-container">
+    <a href="javascript:history.back()" class="btn btn-secondary" style="font-size: 16px; padding: 12px 25px;">Back</a>
+</div>
+<!-- top-area Start -->
+<section class="top-area">
+    <div class="header-area">
+        <!-- Start Navigation -->
+        <nav class="navbar navbar-default bootsnav navbar-sticky navbar-scrollspy" data-minus-value-desktop="70" data-minus-value-mobile="55" data-speed="1000">
+            <div class="container">
+                <!-- Start Header Navigation -->
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand" href="/index/">Nimit<span>Digi</span>Library</a>
+                </div><!--/.navbar-header-->
+                <!-- End Header Navigation -->
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse menu-ui-design" id="navbar-menu">
+                    <ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
+                        <li ><a href="/index/">Home</a></li>
+                        <li><a href="/student_book_view/">Books</a></li>
+                        <li><a href="/student_feedback/">Feedback</a></li>
+                        <li><a href="/st_contact/">Contact</a></li>
+                        <li><a href="/book_cart/">My Books</a></li>
+                        
+                        <!-- Profile Icon Link with Tooltip -->
+                        <li class="active">
+                            <a href="/student_profile/" class="profile-icon-link" data-toggle="tooltip" data-placement="bottom" title="Profile">
+                                <small class="fa fa-user text-perso" style="font-size: 18px; margin-top: 0px;"></small>
+                            </a>
+                        </li>
+                        
+                        <!-- Logout Icon Link with Confirmation on Click -->
+                        <li>
+                            <a href="/student_logout/" class="logout-icon-link" data-toggle="tooltip" data-placement="bottom" title="Logout" onclick="return confirmLogout();">
+                                <i class="fa fa-sign-out" style="font-size: 18px; margin-top: 0px;"></i>
+                            </a>
+                        </li>
+
+                    </ul><!--/.nav -->
+                </div><!-- /.navbar-collapse -->
+            </div><!--/.container-->
+        </nav><!--/nav-->
+        <!-- End Navigation -->
+    </div><!--/.header-area-->
+    <div class="clearfix"></div>
+</section><!-- /.top-area-->
+<!-- top-area End -->
+
+
+<script>
+function confirmLogout() {
+    var result = confirm("Are you sure you want to log out?");
+    return result;  
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+    <div class="container">
+        <div class="profile-header">
+            <div class="profile-image-container">
+                <!-- Profile image with hover effect and clickable to change -->
+                <img id="profile-image-preview" src="{% if student.image %}{{ student.image.url }}{% else %}https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg{% endif %}" alt="Profile Image">
+                <div class="overlay">
+                    <span>Change Image</span>
+                </div>
+            </div>
+            <h3>{{ student.full_name }}</h3>
+            <p>{{ student.email }}</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="profile-form" id="profile-form"style="margin-bottom: 100px;">
+            {% csrf_token %}
+            <h4 class="section-title">Personal Information</h4>
+
+            <div class="row" >
+                <div class="col-md-6">
+                    <label for="username" class="form-label">Full Name:</label>
+                    <input type="text" name="username" value="{{ student.full_name }}" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="student_id" class="form-label">Student ID:</label>
+                    <input type="text" name="student_id" value="{{ student.student_id }}" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="department" class="form-label">Department:</label>
+                    <input type="text" name="department" value="{{ student.department.name }}" class="form-control" readonly>
+                </div>
+                <div class="col-md-6">
+                    <label for="course" class="form-label">Course:</label>
+                    <input type="text" name="course" value="{{ student.course.name }}" class="form-control" readonly>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="semester" class="form-label">Semester:</label>
+                    <input type="number" name="semester" value="{{ student.semester }}" class="form-control" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="phone" class="form-label">Phone Number:</label>
+                    <input type="text" name="phnumber" value="{{ student.phone }}" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <label for="email" class="form-label">Email:</label>
+                    <input type="email" name="email" value="{{ student.email }}" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="profile-image-upload col-md-12" style="margin-bottom: 20px;">
+                <label for="profile_image">Change Profile Image:</label>
+                <input type="file" name="profile_image" id="profile_image" accept="image/*" onchange="previewImage(event)">
+                <div id="image_error" style="color: red; display: none;">Please upload a valid image (JPEG, PNG, or GIF).</div>
+            </div><br><br>
+            
+            <button type="submit" class="btn-save" id="save-button">Save Changes</button>
+        </form>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            var image = event.target.files[0]; // Get the selected file
+            var imageError = document.getElementById('image_error'); // Get the error message element
+            var isValid = true; // Flag to track validation
+    
+            if (image) {
+                // Check if the file type is JPEG, PNG, or GIF
+                if (!['image/jpeg', 'image/png', 'image/gif'].includes(image.type)) {
+                    imageError.style.display = 'block'; // Show error message
+                    isValid = false; // Set validation flag to false
+                } else {
+                    imageError.style.display = 'none'; // Hide error message
+                }
+            }
+    
+            // If the file is not valid, prevent form submission
+            if (!isValid) {
+                event.target.value = ''; // Clear the input field
+                event.preventDefault(); // Prevent further actions (like form submission)
+            }
+        }
+    </script>
+    
+   	<!-- Include all js compiled plugins (below), or include individual files as needed -->
+
+		<script src="{% static 'assets/js/jquery.js' %}"></script>
+        
+        <!--modernizr.min.js-->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+		
+		<!--bootstrap.min.js-->
+        <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+		
+		<!-- bootsnav js -->
+		<script src="{% static 'assets/js/bootsnav.js' %}"></script>
+
+        <!--feather.min.js-->
+        <script  src="{% static 'assets/js/feather.min.js' %}"></script>
+
+        <!-- counter js -->
+		<script src="{% static 'assets/js/jquery.counterup.min.js' %}"></script>
+		<script src="{% static 'assets/js/waypoints.min.js' %}"></script>
+
+        <!--slick.min.js-->
+        <script src="{% static 'assets/js/slick.min.js' %}"></script>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+		     
+        <!--Custom JS-->
+        <script src="{% static 'assets/js/custom.js' %}"></script>
+        
+    </body>
+	
+</html>

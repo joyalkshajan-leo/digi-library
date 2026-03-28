@@ -1,0 +1,84 @@
+{% extends 'teachfeedback.html' %}
+
+{% block content %}
+<style>
+    /* General page styling */
+    .thank-you-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 30px;
+        text-align: center;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-top: 80px;
+    }
+
+    .thank-you-title {
+        font-size: 2.5rem;
+        color: #2ecc71;
+        margin-bottom: 15px;
+    }
+
+    .thank-you-message {
+        font-size: 1.2rem;
+        color: #34495e;
+        margin-bottom: 30px;
+    }
+
+    .thank-you-btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+        border-radius: 5px;
+        background-color: #3498db;
+        color: white;
+        transition: background-color 0.3s ease;
+        text-decoration: none;
+    }
+
+    .thank-you-btn:hover {
+        background-color: #2980b9;
+        text-decoration: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .thank-you-container {
+            padding: 20px;
+        }
+
+        .thank-you-title {
+            font-size: 2rem;
+        }
+
+        .thank-you-message {
+            font-size: 1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .thank-you-container {
+            padding: 15px;
+        }
+
+        .thank-you-title {
+            font-size: 1.8rem;
+        }
+
+        .thank-you-message {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+<!-- Start Thank You Page -->
+<div class="container mt-5">
+    <div class="thank-you-container">
+        <h2 class="thank-you-title" align="center" style="font-weight:bold;">Thank you for your feedback!</h2>
+        <p class="thank-you-message" align="center">Your feedback has been submitted successfully.</p>
+        <a href="{% url 'teacher_feedback' %}" class="btn btn-primary thank-you-btn">Submit Another Feedback</a>
+    </div>
+</div>
+<!-- End Thank You Page -->
+{% endblock %}
+
+

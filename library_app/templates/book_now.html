@@ -1,0 +1,6 @@
+<!-- book_now.html -->
+<h2>Book Now</h2>
+
+<p>You have successfully booked the book: {{ book.book_name }}. Your due date is: {{ book.due_date }}.</p>
+
+<a href="{% url 'student_book_view' %}" class="btn btn-primary">Go to My Bookings</a>

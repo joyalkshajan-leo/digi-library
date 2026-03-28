@@ -1,0 +1,553 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NimitDigiLibrary</title>
+    <link rel="shortcut icon" type="image/icon" href="{% static 'assets/logo/favicon.png' %}"/>
+
+    <!-- Include CSS Stylesheets -->
+    <link rel="stylesheet" href="{% static 'assets/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/linearicons.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
+    <style>
+        /* Global Body Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+    
+        /* Navbar Styles */
+        .navbar {
+            background-color: #2b7786; /* Main color */
+        }
+        
+        .navbar .navbar-brand {
+            color: #f6852a; /* Accent color */
+        }
+    
+        .navbar .navbar-nav li a {
+            color: #fff; /* Text color for nav links */
+        }
+    
+        .navbar .navbar-nav li a:hover {
+            color: #0db1c1; /* Hover color */
+        }
+    
+        /* Hero Section Styles */
+        .hero-section {
+            background-image: url('{% static "assets/images/welcome-hero/lib1.jpg" %}');
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+    
+        .hero-text {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+    
+        .hero-text h1 {
+            color: aliceblue;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+    
+        .hero-text a {
+            color: aliceblue;
+            margin: 0 10px;
+        }
+    
+        /* Book Section Styles */
+        .books-section {
+            background-color: #ffffff;
+            padding: 50px 0;
+        }
+    
+        .books-section h2 {
+            color: #2b7786; /* Header color */
+            font-size: 2rem;
+            font-weight: bold;
+        }
+    
+        .book-list {
+            margin-top: 30px;
+        }
+    
+        .book-item {
+            background-color: #ffffff;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+    
+        /* Fixed Size for Book Images */
+        .book-item img {
+            width: 120px;  /* Set a fixed width */
+            height: 150px; /* Set a fixed height */
+            object-fit: cover; /* Ensure the image covers the space without distortion */
+            margin-right: 15px;
+        }
+    
+        .book-details {
+            flex-grow: 1;
+        }
+    
+        /* Standardized Font Sizes */
+        .book-title {
+            font-size: 1.5rem; /* Standardized font size for book name */
+            font-weight: bold;
+            color: #2b7786;
+            margin-bottom: 10px; /* Space between book title and other details */
+        }
+    
+        .book-text {
+            font-size: 1rem; /* Standardized font size for author, department, and availability */
+            color: #555;
+            margin-bottom: 5px; /* Space between each line of text */
+        }
+    
+        .book-text strong {
+            color: #333; /* Make "strong" labels stand out */
+        }
+    
+        .btn-primary {
+            background-color: #f6852a; /* Add to Cart button */
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+    
+        .btn-primary:hover {
+            background-color: #0db1c1; /* Button hover color */
+        }
+    
+        /* Alert container */
+        .alert-container {
+            margin-top: 20px;
+        }
+    
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 1rem;
+            color: #fff;
+        }
+    
+        .alert-success {
+            background-color: #0db1c1;
+        }
+    
+        .alert-danger {
+            background-color: #f6852a;
+        }
+    
+        /* Responsive Styles */
+        @media (max-width: 767px) {
+            .book-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+    
+            .book-item img {
+                width: 100px;  /* Adjust width on smaller screens */
+                height: 130px; /* Adjust height on smaller screens */
+                margin-bottom: 10px;
+            }
+    
+            .book-details {
+                margin-bottom: 10px;
+            }
+        }
+    /* Toast Container */
+    .toast-container {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Toast Message */
+    .toast {
+        background-color: #333;
+        color: white;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        font-size: 16px;
+        margin-left: 200px;
+        opacity: 0;
+        animation: toastFadeInOut 3s ease-in-out forwards;
+        align-items: center;
+    }
+
+    /* Success Toast */
+    .toast-success {
+        background-color: #0db1c1;
+    }
+
+    /* Danger Toast */
+    .toast-danger {
+        background-color: #f6852a;
+    }
+
+    /* Toast Animation */
+    @keyframes toastFadeInOut {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.9);
+        }
+        10% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        90% {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        100% {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.9);
+        }
+    }
+    /* Search Box Container */
+.welcome-hero-serch-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 20px;  /* Adjust padding to match the size */
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+    width: 1200px;  /* Fixed width for the search box container */
+    height: 70px; /* Fixed height for the search box container */
+    align-items: center; 
+    margin-left: 25px;/* Align content vertically */
+}
+
+/* Input Field Styles */
+.welcome-hero-form input[type="text"] {
+    width: 100%;  /* Ensure input takes full width of the container */
+    height: 100%; /* Make input take the full height of the container */
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+/* Search Button Styles */
+.welcome-hero-serch .welcome-hero-btn {
+    background-color: #2b7786; /* Main color */
+    color: white;
+    padding: 20px 20px; /* Adjust padding for the button */
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    height: 40px;
+}
+/* General Form Input Styles */
+.welcome-hero-form input[type="text"],
+.welcome-hero-form select {
+    width: 100%;  /* Ensure inputs take full width of the container */
+    height: 40px; /* Standardize input height */
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    transition: border 0.3s ease;
+    box-sizing: border-box; /* To include padding and border in the width */
+}
+
+/* Style for the Department dropdown */
+.welcome-hero-form select {
+    appearance: none; /* Remove default dropdown arrow */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #fff;
+    background-image: url('{% static "assets/images/dropdown-arrow.png" %}'); /* You can replace with your own arrow */
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    background-size: 15px;
+    padding-right: 30px; /* Space for the arrow */
+}
+
+/* Focus styles for inputs */
+.welcome-hero-form input[type="text"]:focus,
+.welcome-hero-form select:focus {
+    border-color: #0db1c1; /* Highlight border on focus */
+    box-shadow: 0 0 5px rgba(13, 177, 193, 0.5); /* Subtle shadow to indicate focus */
+}
+
+/* Label and spacing for form inputs */
+.welcome-hero-form h3 {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 5px; /* Space between label and input */
+}
+
+/* Optional, additional customization for small screens */
+@media (max-width: 800px) {
+    .welcome-hero-form input[type="text"],
+    .welcome-hero-form select {
+        height: 35px; /* Adjust the height for smaller screens */
+    }
+}
+
+.welcome-hero-serch .welcome-hero-btn:hover {
+    background-color: #0db1c1; /* Hover color */
+}
+.single-welcome-hero-form{
+        height: 40px;
+        width: 300px;
+    margin-top: 16px;
+}
+
+@media (max-width: 800px) {
+    .welcome-hero-serch-box {
+        flex-direction: column;
+        align-items: center;
+        width: 90%; /* Adjust width for mobile */
+        height: auto; /* Let height adjust based on content on smaller screens */
+    }
+
+    .welcome-hero-form {
+        gap: 20px;
+    }
+
+    .welcome-hero-form input[type="text"] {
+        width: 200px; /* Ensure input takes full width on mobile */
+        height: 40px; /* Adjust height for smaller screens */
+    }
+
+    .welcome-hero-serch .welcome-hero-btn {
+        width: 100%; /* Button takes full width on small screens */
+        font-size: 1rem;
+    }
+
+}
+
+
+    </style>
+    <script>
+        window.onload = function () {
+            // Select all toast messages
+            const toasts = document.querySelectorAll('.toast');
+    
+            // Loop through each toast message and trigger the fade-out after 3 seconds
+            toasts.forEach(function (toast) {
+                setTimeout(function () {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translate(-50%, -50%) scale(0.9)';
+                }, 3000); // 3 seconds before the toast starts disappearing
+            });
+        };
+    </script>
+    
+    
+</head>
+
+<body>
+  
+<!-- Back Button at Top Right -->
+<div class="back-button-container">
+    <a href="javascript:history.back()" class="btn btn-secondary" style="font-size: 16px; padding: 12px 25px;">Back</a>
+</div>
+<!-- top-area Start -->
+<section class="top-area">
+    <div class="header-area">
+        <!-- Start Navigation -->
+        <nav class="navbar navbar-default bootsnav navbar-sticky navbar-scrollspy" data-minus-value-desktop="70" data-minus-value-mobile="55" data-speed="1000">
+            <div class="container">
+                <!-- Start Header Navigation -->
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand" href="/teacher_home/">Nimit<span>Digi</span>Library</a>
+                </div><!--/.navbar-header-->
+                <!-- End Header Navigation -->
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse menu-ui-design" id="navbar-menu">
+                    <ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
+                        <li ><a href="/teacher_home/">Home</a></li>
+                        <li class="active"><a href="/teacher_book_view/">Books</a></li>
+                        <li><a href="/teacher_feedback/">Feedback</a></li>
+                        <li><a href="/tc_contact/">Contact</a></li>
+                        <li><a href="/teacher_cart/">My Books</a></li>
+                        
+                        <!-- Profile Icon Link with Tooltip -->
+                        <li>
+                            <a href="/teacher_profile/" class="profile-icon-link" data-toggle="tooltip" data-placement="bottom" title="Profile">
+                                <small class="fa fa-user text-perso" style="font-size: 18px; margin-top: 0px;"></small>
+                            </a>
+                        </li>
+                        
+                        <!-- Logout Icon Link with Confirmation on Click -->
+                        <li>
+                            <a href="/teacher_logout/" class="logout-icon-link" data-toggle="tooltip" data-placement="bottom" title="Logout" onclick="return confirmLogout();">
+                                <i class="fa fa-sign-out" style="font-size: 18px; margin-top: 0px;"></i>
+                            </a>
+                        </li>
+
+                    </ul><!--/.nav -->
+                </div><!-- /.navbar-collapse -->
+            </div><!--/.container-->
+        </nav><!--/nav-->
+        <!-- End Navigation -->
+    </div><!--/.header-area-->
+    <div class="clearfix"></div>
+</section><!-- /.top-area-->
+<!-- top-area End -->
+
+<!-- Hero Section with background image -->
+<section class="hero-section">
+    <div class="hero-text">
+        <h1>Books List</h1>
+        
+    </div>
+</section>
+
+<!-- Toast Container -->
+<div id="toast-container" class="toast-container">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="toast toast-{{ message.tags }}">
+                <div class="toast-body">
+                    {{ message }}
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+<form method="GET" action="{% url 'student_book_view' %}">
+    <div class="welcome-hero-serch-box">
+        <div class="welcome-hero-form">
+            <div class="single-welcome-hero-form">
+                <h3>Book?</h3>
+                <input type="text" name="book_name" placeholder="Ex: Mathematics" value="{{ request.GET.book_name }}" />
+            </div>
+            <div class="single-welcome-hero-form">
+                <h3>Author</h3>
+                <input type="text" name="author" placeholder="Ex: Sebastin Kaknaj" value="{{ request.GET.author }}" />
+            </div>
+            <div class="single-welcome-hero-form">
+                <h3>Dep</h3>
+                <select name="department" >
+                    <option value="" >All Departments</option>
+                    {% for department in departments %}
+                        <option  value="{{ department.name }}" {% if department.name == request.GET.department %} selected {% endif %}>
+                            {{ department.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="welcome-hero-serch">
+            <button type="submit" class="welcome-hero-btn">
+                Search <i data-feather="search"></i> 
+            </button>
+        </div>
+    </div>
+</form>
+
+
+<!-- Books Section -->
+<section class="books-section">
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Available Books</h2>
+        <div class="book-list">
+            {% for book in books %}
+            <div class="book-item">
+                {% if book.image %}
+                    <img src="{{ book.image.url }}" alt="{{ book.book_name }}">
+                {% else %}
+                    <img src="{% static 'assets/images/default-book.jpg' %}" alt="Book Image">
+                {% endif %}
+                <div class="book-details">
+                    <h5 class="book-title">{{ book.book_name }}</h5>
+                    <p class="book-text"><strong>Author:</strong> {{ book.author }}</p>
+                    <p class="book-text"><strong>Description:</strong> {{ book.description }}</p>
+                    <p class="book-text"><strong>Department:</strong> {{ book.get_department }}</p>
+
+                    <!-- Quantity Check -->
+                    <p class="book-text">
+                        <strong>Quantity:</strong> 
+                        {% if book.quantity == 0 %}
+                            <span style="color: red; font-weight: bold;">Out of Stock</span>
+                        {% elif book.quantity < 5 %}
+                            <span style="color: red;">{{ book.quantity }}</span>
+                        {% else %}
+                            {{ book.quantity }}
+                        {% endif %}
+                    </p>
+                </div>
+
+                <!-- Add to Cart Button -->
+                {% if book.quantity == 0 %}
+                    <button class="btn btn-primary" disabled>Out of Stock</button>
+                {% else %}
+<!-- Check if the user is logged in as a student or teacher -->
+{% if request.session.teacher_id %}
+    <a href="{% url 'tadd_to_cart' book.id %}" class="btn btn-primary">Add to My Books</a>
+{% else %}
+    <button class="btn btn-primary" disabled>Please log in to add books to your cart</button>
+{% endif %}
+                {% endif %}
+            </div>
+            {% empty %}
+            <p>No books available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Hidden Input for Book ID -->
+<input type="hidden" name="book_id" id="book-id">
+
+<!-- Footer or Scripts -->
+<script>
+    // JavaScript function to show confirmation dialog for logout
+    function confirmLogout() {
+        return confirm("Are you sure you want to log out?");
+    }
+</script>
+
+<!-- Include JS Scripts -->
+<script src="{% static 'assets/js/jquery.js' %}"></script>
+<script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/js/custom.js' %}"></script>
+
+</body>
+
+</html>

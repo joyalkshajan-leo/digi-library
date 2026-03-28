@@ -1,0 +1,286 @@
+{% load static %}
+<!doctype html>
+<html class="no-js" lang="en">
+
+<head>
+    <!-- meta data -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!--font-family-->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    
+    <!-- title of site -->
+    <title>NimitDigiLibrary</title>
+
+    <!-- For favicon png -->
+    <link rel="shortcut icon" type="image/icon" href="{% static 'assets/logo/favicon.png' %}"/>
+
+    <!--font-awesome.min.css-->
+    <link rel="stylesheet" href="{% static 'assets/css/font-awesome.min.css' %}">
+
+    <!--linear icon css-->
+    <link rel="stylesheet" href="{% static 'assets/css/linearicons.css' %}">
+
+    <!--animate.css-->
+    <link rel="stylesheet" href="{% static 'assets/css/animate.css' %}">
+
+    <!--flaticon.css-->
+    <link rel="stylesheet" href="{% static 'assets/css/flaticon.css' %}">
+
+    <!--slick.css-->
+    <link rel="stylesheet" href="{% static 'assets/css/slick.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/slick-theme.css' %}">
+    
+    <!--bootstrap.min.css-->
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+    
+    <!-- bootsnav -->
+    <link rel="stylesheet" href="{% static 'assets/css/bootsnav.css' %}">
+    
+    <!--style.css-->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    
+    <!--responsive.css-->
+    <link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+	<style>
+		.welcome-hero {
+			background-image: url('{% static "assets/images/welcome-hero/book1.jpg" %}');
+			background-size: cover;
+			background-position: center;
+			height: 100vh; /* Set the height of the section */
+			color: white; /* Make text stand out */
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			filter: contrast(1.2) blur(0px);
+		}
+		.welcome-hero-txt {
+        	padding-top: 80px; /* Adjust this value to move the text up or down */
+    	}
+		footer {
+			background-color: #222;
+			color: white;
+			text-align: center;
+			padding: 20px 0;
+			position: relative;
+			width: 100%;
+			bottom: 0;
+		}
+        /* General Section Styling */
+        .new-arrivals {
+                padding: 60px 0;
+                background-color: #f8f8f8;
+            }
+        
+            .new-arrivals .container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        
+            .new-arrivals .section-title {
+                text-align: center;
+                font-size: 36px;
+                font-weight: 600;
+                color: #333;
+                margin-bottom: 40px;
+                text-transform: uppercase;
+            }
+        
+            /* Book Item Styling */
+            .new-arrivals .book-item {
+                background-color: #fff;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                margin-bottom: 30px;
+            }
+        
+            .new-arrivals .book-item:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            }
+        
+            .new-arrivals .book-item img {
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+                border-radius: 5px;
+                margin-bottom: 15px;
+            }
+        
+            .new-arrivals .book-item h4 {
+                font-size: 20px;
+                font-weight: 600;
+                color: #333;
+                margin-bottom: 10px;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                overflow: hidden;
+            }
+        
+            .new-arrivals .book-item p {
+                font-size: 14px;
+                color: #777;
+                line-height: 1.5;
+                margin-bottom: 10px;
+            }
+        
+            .new-arrivals .book-item .btn {
+                padding: 10px 20px;
+                background-color: #0056b3;
+                color: #fff;
+                text-decoration: none;
+                font-size: 14px;
+                font-weight: 600;
+                border-radius: 4px;
+                text-align: center;
+                display: inline-block;
+                transition: background-color 0.3s ease;
+            }
+        
+            .new-arrivals .book-item .btn:hover {
+                background-color: #003d80;
+            }
+        
+            /* Responsive Grid */
+            @media (max-width: 767px) {
+                .new-arrivals .row {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                }
+                .new-arrivals .col-md-3 {
+                    flex: 1 1 45%;
+                    max-width: 45%;
+                }
+                .new-arrivals .col-md-3 img {
+                    height: 200px;
+                }
+            }
+        
+            @media (max-width: 991px) {
+                .new-arrivals .col-md-3 {
+                    flex: 1 1 30%;
+                    max-width: 30%;
+                }
+            }
+        
+            @media (max-width: 1199px) {
+                .new-arrivals .col-md-3 {
+                    flex: 1 1 22%;
+                    max-width: 22%;
+                }
+            }
+
+	</style>
+</head>
+
+<body>
+    <!--[if lte IE 9]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
+
+    <!-- top-area Start -->
+    <section class="top-area">
+        <div class="header-area">
+            <!-- Start Navigation -->
+            <nav class="navbar navbar-default bootsnav navbar-sticky navbar-scrollspy" data-minus-value-desktop="70" data-minus-value-mobile="55" data-speed="1000">
+                <div class="container">
+                    <!-- Start Header Navigation -->
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                        <a class="navbar-brand" href="/">Nimit<span>Digi</span>Library</a>
+                    </div><!--/.navbar-header-->
+                    <!-- End Header Navigation -->
+
+                    <!-- Collect the nav links, forms, and other content for toggling -->
+                    <div class="collapse navbar-collapse menu-ui-design" id="navbar-menu">
+                        <ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
+                            <li class="scroll active"><a href="/">home</a></li>
+                            <li><a href="/student_login/">Student</a></li>
+                            <li><a href="/teacher_login/">Teacher</a></li>
+                            <li><a href="/library_login/">Library</a></li>
+                            <li><a href="/admin_login/">Admin</a></li>
+                        </ul><!--/.nav -->
+                    </div><!-- /.navbar-collapse -->
+                </div><!--/.container-->
+            </nav><!--/nav-->
+            <!-- End Navigation -->
+        </div><!--/.header-area-->
+        <div class="clearfix"></div>
+    </section><!-- /.top-area-->
+    <!-- top-area End -->
+
+    <!-- welcome-hero start -->
+    <section id="home" class="welcome-hero">
+        <div class="container">
+            <div class="welcome-hero-txt">
+				<h2>"A library is the heart of a university, a place where knowledge thrives." - Unknown</h2>
+				<p>Welcome to NimitDigiLibrary, Your Digital Portal to Infinite Knowledge.</p>				
+            </div>
+        </div>
+    </section><!--/.welcome-hero-->
+    <!-- welcome-hero end -->
+<!-- New Arrivals Section -->
+<section class="new-arrivals">
+    <div class="container">
+        <h2 class="section-title">New Arrived Books</h2>
+        <div class="row">
+            {% for book in new_books %}
+                <div class="col-md-3 col-sm-6">
+                    <div class="book-item">
+                        {% if book.image %}
+                            <img src="{{ book.image.url }}" alt="{{ book.book_name }}">
+                        {% else %}
+                            <img src="{% static 'assets/images/default-book.jpg' %}" alt="{{ book.book_name }}">
+                        {% endif %}
+                        <h4>{{ book.book_name }}</h4>
+                        <p><strong>{{ book.author }}</strong></p>
+                        <p><strong>Publication Year:</strong> {{ book.publication_year }}</p>
+                        <p>{{ book.description }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <p>No new books available at the moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+
+    
+
+    <!-- footer Start -->
+    <footer>
+        <p>&copy; 2025 NimitDigiLibrary. All Rights Reserved.</p>
+    </footer>
+    <!-- footer End -->
+
+    <!-- Include all js compiled plugins (below), or include individual files as needed -->
+    <script src="{% static 'assets/js/jquery.js' %}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+    <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'assets/js/bootsnav.js' %}"></script>
+    <script src="{% static 'assets/js/feather.min.js' %}"></script>
+    <script src="{% static 'assets/js/jquery.counterup.min.js' %}"></script>
+    <script src="{% static 'assets/js/waypoints.min.js' %}"></script>
+    <script src="{% static 'assets/js/slick.min.js' %}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="{% static 'assets/js/custom.js' %}"></script>
+</body>
+
+</html>

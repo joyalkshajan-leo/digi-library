@@ -1,0 +1,240 @@
+{% load static %}
+
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NimitDigiLibrary</title>
+    <!-- Add Font Awesome CDN (if it's not already included) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="shortcut icon" type="image/icon" href="{% static 'assets/logo/favicon.png' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <style>
+        /* Custom Styles */
+        .profile-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .profile-header img {
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .profile-header h3 {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 24px;
+            color: #333;
+        }
+
+        .profile-header p {
+            color: #aaa;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-label {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .form-control:focus {
+            border-color: #f6852a;
+            box-shadow: none;
+        }
+
+        .btn-save {
+            background-color: #f6852a;
+            border: none;
+            color: white;
+            font-size: 16px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save:hover {
+            background-color: #0db1c1;
+        }
+    </style>
+</head>
+<!-- Back Button at Top Right -->
+<div class="back-button-container">
+    <a href="javascript:history.back()" class="btn btn-secondary" style="font-size: 16px; padding: 12px 25px;">Back</a>
+</div>
+    <!-- top-area Start -->
+    <section class="top-area">
+        <div class="header-area">
+            <!-- Start Navigation -->
+            <nav class="navbar navbar-default bootsnav navbar-sticky navbar-scrollspy" data-minus-value-desktop="70" data-minus-value-mobile="55" data-speed="1000">
+                <div class="container">
+                    <!-- Start Header Navigation -->
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                        <a class="navbar-brand" href="/teacher_home/">Nimit<span>Digi</span>Library</a>
+                    </div><!--/.navbar-header-->
+                    <!-- End Header Navigation -->
+    
+                    <!-- Collect the nav links, forms, and other content for toggling -->
+                    <div class="collapse navbar-collapse menu-ui-design" id="navbar-menu">
+                        <ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
+                            <li ><a href="/teacher_home/">Home</a></li>
+                            <li><a href="/teacher_book_view/">Books</a></li>
+                            <li><a href="/teacher_feedback/">Feedback</a></li>
+                            <li><a href="/tc_contact/">Contact</a></li>
+                            <li><a href="/teacher_cart/">My Books</a></li>
+                            
+                            <!-- Profile Icon Link with Tooltip -->
+                            <li class="active">
+                                <a href="/teacher_profile/" class="profile-icon-link" data-toggle="tooltip" data-placement="bottom" title="Profile">
+                                    <small class="fa fa-user text-perso" style="font-size: 18px; margin-top: 0px;"></small>
+                                </a>
+                            </li>
+                            
+                            <!-- Logout Icon Link with Confirmation on Click -->
+                            <li>
+                                <a href="/teacher_logout/" class="logout-icon-link" data-toggle="tooltip" data-placement="bottom" title="Logout" onclick="return confirmLogout();">
+                                    <i class="fa fa-sign-out" style="font-size: 18px; margin-top: 0px;"></i>
+                                </a>
+                            </li>
+    
+                        </ul><!--/.nav -->
+                    </div><!-- /.navbar-collapse -->
+                </div><!--/.container-->
+            </nav><!--/nav-->
+            <!-- End Navigation -->
+        </div><!--/.header-area-->
+        <div class="clearfix"></div>
+    </section><!-- /.top-area-->
+    <!-- top-area End -->
+<body>
+
+
+
+<!-- Profile Page Content -->
+<div class="container">
+    <div class="profile-header">
+        <div class="profile-image-container">
+            <!-- Profile image with hover effect and clickable to change -->
+            <img id="profile-image-preview" src="{% if teacher.image %}{{ teacher.image.url }}{% else %}https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg{% endif %}" alt="Profile Image">
+            <div class="overlay">
+                <span>Change Image</span>
+            </div>
+        </div>
+        <h3>{{ teacher.name }}</h3>
+        <p>{{ teacher.email }}</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="profile-form" id="profile-form">
+        {% csrf_token %}
+        <h4 class="section-title">Personal Information</h4>
+
+        <div class="row">
+            <div class="col-md-6">
+                <label for="username" class="form-label">Full Name:</label>
+                <input type="text" name="username" value="{{ teacher.name }}" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label for="department" class="form-label">Department:</label>
+                <input type="text" name="department" value="{{ teacher.department.name }}" class="form-control" readonly>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <label for="phone" class="form-label">Phone Number:</label>
+                <input type="text" name="phnumber" value="{{ teacher.phone }}" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label for="email" class="form-label">Email:</label>
+                <input type="email" name="email" value="{{ teacher.email }}" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="profile-image-upload col-md-12" style="margin-bottom: 20px;">
+            <label for="profile_image">Change Profile Image:</label>
+            <input type="file" name="profile_image" id="profile_image" accept="image/*" onchange="previewImage(event)">
+            <div id="image_error" style="color: red; display: none;">Please upload a valid image (JPEG, PNG, or GIF).</div>
+        </div><br><br>
+        
+        <button type="submit" class="btn-save" id="save-button">Save Changes</button>
+        
+    </form>
+</div>
+
+<script>
+    function previewImage(event) {
+        var image = event.target.files[0]; // Get the selected file
+        var imageError = document.getElementById('image_error'); // Get the error message element
+        var isValid = true; // Flag to track validation
+
+        if (image) {
+            // Check if the file type is JPEG, PNG, or GIF
+            if (!['image/jpeg', 'image/png', 'image/gif'].includes(image.type)) {
+                imageError.style.display = 'block'; // Show error message
+                isValid = false; // Set validation flag to false
+            } else {
+                imageError.style.display = 'none'; // Hide error message
+            }
+        }
+
+        // If the file is not valid, clear the input and prevent the preview
+        if (!isValid) {
+            event.target.value = ''; // Clear the input field
+            event.preventDefault(); // Prevent preview action
+            return;
+        }
+
+        // If the file is valid, display the preview
+        var reader = new FileReader();
+        reader.onload = function() {
+            var output = document.getElementById('profile-image-preview');
+            output.src = reader.result; // Update the image preview with the selected file
+        }
+        reader.readAsDataURL(image);
+    }
+
+    // Ensure clicking the image opens the file input
+    document.getElementById('profile-image-preview').onclick = function(event) {
+        event.stopPropagation();  // Prevent the event from bubbling up
+        document.getElementById('profile_image').click();  // Trigger the file input click
+    }
+
+    // Ensure the file input change event triggers the preview
+    document.getElementById('profile_image').addEventListener('change', function(event) {
+        previewImage(event);
+    });
+
+    function confirmLogout() {
+        return confirm("Are you sure you want to log out?");
+    }
+</script>
+
+<script src="{% static 'assets/js/jquery.js' %}"></script>
+<script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/js/custom.js' %}"></script>
+
+</body>
+</html>

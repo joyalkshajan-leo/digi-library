@@ -1,0 +1,224 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NimitDigiLibrary</title>
+    <link rel="shortcut icon" type="image/icon" href="{% static 'assets/logo/favicon.png' %}"/>
+
+    <!-- Include CSS Stylesheets -->
+    <link rel="stylesheet" href="{% static 'assets/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/linearicons.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+</head>
+
+<body>
+<!-- Back Button at Top Right -->
+<div class="back-button-container">
+    <a href="javascript:history.back()" class="btn btn-secondary" style="font-size: 16px; padding: 12px 25px;">Back</a>
+</div>
+<!-- top-area Start -->
+<section class="top-area">
+    <div class="header-area">
+        <!-- Start Navigation -->
+        <nav class="navbar navbar-default bootsnav navbar-sticky navbar-scrollspy" data-minus-value-desktop="70" data-minus-value-mobile="55" data-speed="1000">
+            <div class="container">
+                <!-- Start Header Navigation -->
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <a class="navbar-brand" href="/teacher_home">Nimit<span>Digi</span>Library</a>
+                </div><!--/.navbar-header-->
+                <!-- End Header Navigation -->
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse menu-ui-design" id="navbar-menu">
+                    <ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
+                        <li ><a href="/teacher_home/">Home</a></li>
+                        <li><a href="/teacher_book_view/">Books</a></li>
+                        <li class="active"><a href="/teacher_feedback/">Feedback</a></li>
+                        <li><a href="/tc_contact/">Contact</a></li>
+                        <li><a href="/teacher_cart/">My Books</a></li>
+                        
+                        <!-- Profile Icon Link with Tooltip -->
+                        <li>
+                            <a href="/teacher_profile/" class="profile-icon-link" data-toggle="tooltip" data-placement="bottom" title="Profile">
+                                <small class="fa fa-user text-perso" style="font-size: 18px; margin-top: 0px;"></small>
+                            </a>
+                        </li>
+                        
+                        <!-- Logout Icon Link with Confirmation on Click -->
+                        <li>
+                            <a href="/teacher_logout/" class="logout-icon-link" data-toggle="tooltip" data-placement="bottom" title="Logout" onclick="return confirmLogout();">
+                                <i class="fa fa-sign-out" style="font-size: 18px; margin-top: 0px;"></i>
+                            </a>
+                        </li>
+
+                    </ul><!--/.nav -->
+                </div><!-- /.navbar-collapse -->
+            </div><!--/.container-->
+        </nav><!--/nav-->
+        <!-- End Navigation -->
+    </div><!--/.header-area-->
+    <div class="clearfix"></div>
+</section><!-- /.top-area-->
+<!-- top-area End -->
+<!-- Hero Section -->
+<section class="hero-section" style="background-image: url('{% static "assets/images/welcome-hero/lib1.jpg" %}'); height: 200px; background-size: cover; background-position: center;">
+    <div class="hero-text" style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;">
+        <h1 style="color: aliceblue; font-size: 40px; margin-bottom: 20px;">Feedback</h1>
+    
+    </div>
+</section>
+
+{% block content %}
+
+<!-- Feedback Form -->
+<div class="container mt-5">
+    <div class="feedback-form-container">
+        <h2 align="center">Submit Your Feedback</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <!-- Student's Name (hidden input) -->
+            <input type="text" name="name" value="{{ user.full_name }}" hidden>
+
+            <!-- Feedback Text Area -->
+            <div class="mb-3">
+                <label for="feedback_text" class="form-label">Feedback</label>
+                <textarea class="form-control" id="feedback_text" name="feedback_text" placeholder="Enter feedback" ></textarea>
+            </div>
+
+            <div class="rating">
+                <center><p>RATE US</p></center>
+                {% for i in "54321" %}
+                    <input type="radio" id="star{{ i }}" name="rating" value="{{ i }}" required>
+                    <label for="star{{ i }}">★</label>
+                {% endfor %}
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary" style="margin-bottom: 100px;">Submit Feedback</button>
+        </form>
+    </div>
+</div>
+
+<!-- Styling -->
+<style>
+    .feedback-form-container {
+        margin-top: 50px;
+        padding: 30px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .feedback-form-container h2 {
+        font-size: 28px;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 30px;
+    }
+
+    .form-label {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    #feedback_text {
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        resize: vertical;
+    }
+
+    .rating {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 30px;
+    margin-top: 10px;
+    direction: rtl; /* Reverse the order of stars */
+}
+
+.rating input {
+    display: none;
+}
+
+.rating label {
+    cursor: pointer;
+    color: #ccc;
+}
+
+.rating input:checked ~ label {
+    color: #f39c12; /* Change color of selected star and stars to the right */
+}
+
+.rating label:hover,
+.rating label:hover ~ label {
+    color: #f39c12; /* Change color on hover */
+}
+
+.rating input:checked ~ label:hover,
+.rating input:checked ~ label:hover ~ label {
+    color: #f39c12; 
+}   
+.btn-primary {
+        background-color: #e37d00;
+        border: none;
+        color: white;
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .btn-primary:hover {
+        background-color: #d80808;
+    }
+
+    .mb-3 {
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .feedback-form-container {
+            padding: 20px;
+        }
+
+        .btn-primary {
+            font-size: 16px;
+            padding: 10px 20px;
+        }
+
+        .rating {
+            font-size: 24px;
+        }
+    }
+</style>
+{% endblock %}
+<script>
+    // JavaScript function to show confirmation dialog for logout
+    function confirmLogout() {
+        return confirm("Are you sure you want to log out?");
+    }
+</script>
+
+<!-- Include JS Scripts -->
+<script src="{% static 'assets/js/jquery.js' %}"></script>
+<script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/js/custom.js' %}"></script>
+
+</body>
+
+</html>
